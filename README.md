@@ -46,6 +46,7 @@ PIRP is structured around three conceptual pillars:
 
 ## 🏗️ Project Structure (Initial)
 
+```
 pirp-core/
 │
 ├── ingestion/              # Blockchain and historical data ingestion
@@ -78,8 +79,7 @@ pirp-core/
 │   ├── streamlit_app.py
 │
 └── README.md
-
----
+```
 
 ## 🧪 MVP Scope (Phase 1)
 

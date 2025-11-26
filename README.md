@@ -1,6 +1,6 @@
-# PIRP — Predictive & Institutional Relational Platform
+# IBRIP — Institutional Blockchain Risk Intelligence Platform
 
-**PIRP** is an internal-first institutional analytics platform designed to analyze blockchain data at the *entity* level rather than at the address level.
+**IBRIP** is an internal-first institutional analytics platform designed to analyze blockchain data at the *entity* level rather than at the address level.
 
 The goal of the project is to provide banks and institutional stakeholders with sovereign, auditable, and high-signal on-chain intelligence by combining:
 - direct blockchain data access

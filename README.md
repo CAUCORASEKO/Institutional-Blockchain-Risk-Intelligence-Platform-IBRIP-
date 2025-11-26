@@ -24,7 +24,7 @@ This repository focuses on the **core analytical engine**, not on SaaS delivery 
 
 ## 🧠 System Overview
 
-PIRP is structured around three conceptual pillars:
+IBRIP is structured around three conceptual pillars:
 
 ### 1. Data Autonomy Layer
 - Local blockchain node (light / pruned / archival as required)
@@ -47,7 +47,7 @@ PIRP is structured around three conceptual pillars:
 ## 🏗️ Project Structure (Initial)
 
 ```
-pirp-core/
+ibrip-core/
 │
 ├── ingestion/              # Blockchain and historical data ingestion
 │   ├── node_listener.py

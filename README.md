@@ -1,136 +1,146 @@
-# IBRIP — Institutional Blockchain Risk Intelligence Platform
+# IBRIP Core — Institutional Blockchain Risk Intelligence Platform
 
-**IBRIP** is an internal-first institutional analytics platform designed to analyze blockchain data at the *entity* level rather than at the address level.
+IBRIP Core is an **internal, institution-grade analytical engine** designed to detect, interpret, and contextualize **on-chain institutional behavior** before it becomes visible through market price movements.
 
-The goal of the project is to provide banks and institutional stakeholders with sovereign, auditable, and high-signal on-chain intelligence by combining:
-- direct blockchain data access
-- relational (graph-based) analysis
-- behavioral pattern detection
-- predictive signal generation
-
-This repository focuses on the **core analytical engine**, not on SaaS delivery or public-facing applications.
+This repository implements the **core analytical intelligence layer** of IBRIP.  
+It is **not** a SaaS product, **not** a trading system, and **not** a retail analytics tool.
 
 ---
 
-## 🎯 Core Principles
+## 🔍 What IBRIP Is
 
-- **Institution-first**: Designed as an internal analytical tool, deployable inside controlled environments.
-- **Data sovereignty**: Minimize reliance on third-party APIs.
-- **Entity-level intelligence**: Monitor economic actors, not individual wallets.
-- **Explainability over hype**: Signals must be traceable and auditable.
-- **Incremental complexity**: Start simple, scale methodically.
+IBRIP is an **institutional intelligence capability** that enables banks and regulated financial entities to:
 
----
+- Analyze blockchain activity at the **economic-entity level**
+- Detect **coordinated institutional behavior**
+- Identify **pre-market pressure and execution patterns**
+- Generate **auditable, explainable risk and pressure assessments**
+- Maintain **full analytical sovereignty**
 
-## 🧠 System Overview
-
-IBRIP is structured around three conceptual pillars:
-
-### 1. Data Autonomy Layer
-- Local blockchain node (light / pruned / archival as required)
-- Historical data ingestion from raw datasets (e.g. BigQuery / ETL providers)
-- Unified ingestion pipeline
-
-### 2. Relational Intelligence Core
-- Address normalization
-- Graph-based entity clustering
-- Pattern detection (e.g. iceberg behavior, fund aggregation)
-- Noise reduction through entity resolution
-
-### 3. Predictive Intelligence Layer (later phase)
-- Feature engineering based on entity behavior
-- Probability-weighted movement signals
-- Correlation with market sentiment and external events
+IBRIP is designed to operate **inside controlled institutional environments**.
 
 ---
 
-## 🏗️ Project Structure (Initial)
+## 🚫 What IBRIP Is Not
 
-```
-ibrip-core/
-│
-├── ingestion/              # Blockchain and historical data ingestion
-│   ├── node_listener.py
-│   ├── historical_loader.py
-│
-├── normalization/          # Data cleaning and normalization
-│   ├── tx_normalizer.py
-│   ├── address_normalizer.py
-│
-├── storage/                # Database schemas and adapters
-│   ├── postgres_schema.sql
-│   ├── graph_adapter.py
-│
-├── clustering/             # Entity resolution & graph analysis
-│   ├── entity_resolution.py
-│   ├── heuristics.py
-│
-├── pattern_detection/      # Behavioral pattern detection
-│   ├── iceberg_detector.py
-│
-├── ml/                     # Predictive modeling (future phase)
-│   ├── feature_engineering.py
-│   ├── movement_classifier.py
-│
-├── api/                    # Internal API layer
-│   ├── fastapi_app.py
-│
-├── dashboard/              # Internal dashboards (minimal UI)
-│   ├── streamlit_app.py
-│
-└── README.md
-```
+IBRIP explicitly avoids:
 
-## 🧪 MVP Scope (Phase 1)
+- Buy / sell signals
+- Price prediction
+- Trading automation
+- Retail dashboards
+- External scoring dependencies
+- Third-party intelligence black boxes
 
-The initial MVP intentionally excludes:
-- multi-chain support
-- public APIs
-- real-time trading signals
-- user management
-- production-grade UI
-
-**Phase 1 focuses on:**
-- ingesting Ethereum transaction data
-- storing normalized transaction history
-- performing basic entity clustering
-- detecting large-volume behavioral patterns
-- exposing internal analytical outputs
+IBRIP focuses on **behavioral posture**, not market speculation.
 
 ---
 
-## 🛠️ Technology Stack
+## 🎯 Core Design Principles
 
-- **Language**: Python
-- **Blockchain**: Ethereum (initial focus)
-- **Database**:
-  - PostgreSQL (relational)
-  - Graph layer (NetworkX / Neo4j – TBD)
-- **API**: FastAPI
-- **Dashboard**: Streamlit or Dash
-- **ML (later)**: Scikit-learn
+- **Institution-first architecture**  
+  Built for banks, compliance teams, and institutional risk desks.
+
+- **Entity-level intelligence**  
+  Wallets are treated as signals — **entities are the unit of analysis**.
+
+- **Explainability by design**  
+  Every signal, score, and alert is traceable to observable behavior.
+
+- **Low-noise philosophy**  
+  Silence is valid. Alerts only emerge when structural conditions justify them.
+
+- **Sovereign interpretation**  
+  Institutions retain full control over definitions, thresholds, and outcomes.
 
 ---
 
-## 🚧 Development Status
+## 🧠 Analytical Capabilities (v0.1)
 
-Project initialized.  
-Architecture and scope defined.  
-Implementation starts with data ingestion and normalization.
+IBRIP Core currently implements:
+
+### 1. Entity Resolution
+- Heuristic-based clustering of addresses into economic entities
+- Detection of coordinated fund movements
+- Noise reduction via behavioral aggregation
+
+### 2. Behavioral Pattern Detection
+- Iceberg-style execution analysis
+- Coordinated allocation patterns
+- Execution speed anomalies
+
+### 3. Institutional Risk Scoring
+- Deterministic, explainable risk score (0–100)
+- Driver-based justification (no opaque ML)
+- Designed for audit and review
+
+### 4. Institutional Pressure Assessment
+- Detection of **pre-execution pressure**
+- Separation of activity vs. intent
+- Focused on early-stage accumulation and coordination
+
+### 5. Operational Intelligence Snapshot
+- Unified institutional posture per block
+- Risk, pressure, confidence, and signals consolidated
+- Single source of analytical truth
+
+### 6. Alert Routing (Non-Disruptive)
+- Alert levels based on structural confirmation
+- No false urgency
+- Escalation only when justified by multiple independent signals
+
+---
+
+## 🧪 Interpreting Output Correctly
+
+Frequent outcomes such as:
+
+- LOW risk  
+- NONE pressure  
+- No alert  
+
+are **expected and correct**.
+
+IBRIP is designed to surface **exceptions**, not generate constant signals.  
+This reflects institutional surveillance standards, not retail analytics behavior.
+
+---
+
+## 🛠️ Intended Deployment
+
+- Internal analytical environments
+- On-premise or private cloud
+- Compatible with compliance and risk frameworks
+- No external data dependency required
 
 ---
 
 ## ⚠️ Disclaimer
 
-This repository is experimental and research-oriented.
-It is **not** a trading tool, not a financial advisory product, and not intended for retail use.
+This repository is experimental and intended for **institutional research and internal analysis only**.
+
+It does **not** provide financial advice, trading recommendations, or investment signals.
 
 ---
 
-## 📌 Next Steps
+## 📍 Status
 
-- Initialize repository structure
-- Implement Ethereum data ingestion (last N blocks)
-- Design initial database schema
-- Build first normalization pipeline
+IBRIP Core v0.1  
+Architecture stabilized  
+Behavioral intelligence pipeline operational  
+Ready for controlled institutional evaluation
 
+---
+
+## 📌 Next Evolution (Not Implemented Here)
+
+- Multi-chain expansion
+- Historical longitudinal analysis
+- Regulatory reporting views
+- Institution-specific policy customization
+- Advanced behavioral ML (optional, explainable)
+
+---
+
+**IBRIP does not aim to predict markets.  
+It aims to understand institutions.**

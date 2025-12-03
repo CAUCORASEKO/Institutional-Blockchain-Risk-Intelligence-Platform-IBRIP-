@@ -1,146 +1,167 @@
-# IBRIP Core — Institutional Blockchain Risk Intelligence Platform
+# IBRIP Core  
+## Institutional Blockchain Risk Intelligence Platform
 
-IBRIP Core is an **internal, institution-grade analytical engine** designed to detect, interpret, and contextualize **on-chain institutional behavior** before it becomes visible through market price movements.
+IBRIP Core is an institution-grade analytical intelligence engine designed to detect, contextualize, and explain on-chain institutional behavior before it becomes visible through traditional market indicators.
 
-This repository implements the **core analytical intelligence layer** of IBRIP.  
-It is **not** a SaaS product, **not** a trading system, and **not** a retail analytics tool.
+This repository implements the core analytical and decision-intelligence layer of IBRIP.  
+It is not a SaaS product, not a trading system, and not a retail analytics tool.
 
----
-
-## 🔍 What IBRIP Is
-
-IBRIP is an **institutional intelligence capability** that enables banks and regulated financial entities to:
-
-- Analyze blockchain activity at the **economic-entity level**
-- Detect **coordinated institutional behavior**
-- Identify **pre-market pressure and execution patterns**
-- Generate **auditable, explainable risk and pressure assessments**
-- Maintain **full analytical sovereignty**
-
-IBRIP is designed to operate **inside controlled institutional environments**.
+IBRIP is designed for regulated financial institutions, risk governance teams, and institutional market intelligence use cases.
 
 ---
 
-## 🚫 What IBRIP Is Not
+## Purpose
+
+Public blockchains have become financial infrastructure, yet most institutional participants lack tools to interpret on-chain behavior in a risk-aware, auditable, and regulation-compatible manner.
+
+IBRIP addresses this gap by transforming raw blockchain data into institutional-grade intelligence focused on behavior, pressure, coordination, and risk posture — not price speculation.
+
+---
+
+## What IBRIP Is
+
+IBRIP is an internal analytical capability that enables banks and regulated financial entities to:
+
+- Observe blockchain activity at the economic entity level
+- Detect coordinated institutional positioning and accumulation behavior
+- Identify pre-market capital pressure and execution patterns
+- Evaluate institutional risk posture derived from observable behavior
+- Generate explainable, auditable intelligence outputs
+- Retain full analytical and interpretative sovereignty
+
+IBRIP is designed to operate inside controlled institutional environments aligned with internal risk and governance processes.
+
+---
+
+## What IBRIP Is Not
 
 IBRIP explicitly avoids:
 
-- Buy / sell signals
-- Price prediction
-- Trading automation
-- Retail dashboards
-- External scoring dependencies
-- Third-party intelligence black boxes
+- Buy or sell recommendations
+- Price forecasting or technical analysis
+- Automated trading or execution logic
+- Retail dashboards or hype-driven metrics
+- External black-box scoring systems
+- Dependency on proprietary third-party intelligence feeds
 
-IBRIP focuses on **behavioral posture**, not market speculation.
-
----
-
-## 🎯 Core Design Principles
-
-- **Institution-first architecture**  
-  Built for banks, compliance teams, and institutional risk desks.
-
-- **Entity-level intelligence**  
-  Wallets are treated as signals — **entities are the unit of analysis**.
-
-- **Explainability by design**  
-  Every signal, score, and alert is traceable to observable behavior.
-
-- **Low-noise philosophy**  
-  Silence is valid. Alerts only emerge when structural conditions justify them.
-
-- **Sovereign interpretation**  
-  Institutions retain full control over definitions, thresholds, and outcomes.
+IBRIP focuses on institutional behavior and structural signals, not market speculation.
 
 ---
 
-## 🧠 Analytical Capabilities (v0.1)
+## Core Design Principles
 
-IBRIP Core currently implements:
+**Institution-First Architecture**  
+Built for banks, regulated institutions, and internal control functions — not retail users.
 
-### 1. Entity Resolution
-- Heuristic-based clustering of addresses into economic entities
-- Detection of coordinated fund movements
-- Noise reduction via behavioral aggregation
+**Entity-Level Intelligence**  
+Addresses are treated as signals; economic entities are the unit of analysis.
 
-### 2. Behavioral Pattern Detection
-- Iceberg-style execution analysis
-- Coordinated allocation patterns
-- Execution speed anomalies
+**Explainability and Auditability**  
+Every signal, score, alert, and classification is fully traceable to observable behavior.
 
-### 3. Institutional Risk Scoring
-- Deterministic, explainable risk score (0–100)
-- Driver-based justification (no opaque ML)
-- Designed for audit and review
+**Low-Noise Philosophy**  
+Silence is valid. Signals emerge only when structural conditions justify attention.
 
-### 4. Institutional Pressure Assessment
-- Detection of **pre-execution pressure**
-- Separation of activity vs. intent
-- Focused on early-stage accumulation and coordination
-
-### 5. Operational Intelligence Snapshot
-- Unified institutional posture per block
-- Risk, pressure, confidence, and signals consolidated
-- Single source of analytical truth
-
-### 6. Alert Routing (Non-Disruptive)
-- Alert levels based on structural confirmation
-- No false urgency
-- Escalation only when justified by multiple independent signals
+**Analytical Sovereignty**  
+Institutions retain full control over thresholds, interpretations, and decision frameworks.
 
 ---
 
-## 🧪 Interpreting Output Correctly
+## Analytical Capabilities
 
-Frequent outcomes such as:
+**Entity Resolution and Consistency**
+- Behavioral clustering of wallet activity into economic entities
+- Persistence and recurrence analysis across time windows
+- Noise reduction from one-off or retail activity
 
-- LOW risk  
-- NONE pressure  
-- No alert  
+**Behavioral Pattern Detection**
+- Iceberg-style execution behavior
+- Coordinated capital allocation patterns
+- Execution speed and tempo anomalies
 
-are **expected and correct**.
+**Institutional Risk Assessment**
+- Deterministic and explainable risk scoring (0–100)
+- Driver-based reasoning without opaque ML models
+- Suitable for audit review and governance discussion
 
-IBRIP is designed to surface **exceptions**, not generate constant signals.  
-This reflects institutional surveillance standards, not retail analytics behavior.
+**Pressure and Positioning Intelligence**
+- Detection of pre-execution capital pressure
+- Separation of volume activity versus inferred intent
+- Early-stage accumulation and coordination detection
+
+**Momentum and Phase Classification**
+- Detection of regime shifts in institutional behavior
+- Phase transitions such as monitoring, accumulation, and distribution
+- Acceleration and deceleration tracking
+
+**Stress Scenarios and Early Warning**
+- Scenario-based institutional stress interpretation
+- Early-warning signals for persistence and escalation
+- Business-relevant impact contextualization
+
+**Role-Based Institutional Views**
+- Risk management perspectives
+- Trading and treasury situational awareness
+- Compliance and governance summaries
+- Management-level interpretive abstraction
+
+**Explainability and Audit Layer**
+- Explainable signals per decision dimension
+- Plain-language decision rationale
+- Deterministic audit trails suitable for regulatory review
 
 ---
 
-## 🛠️ Intended Deployment
+## Interpreting Output Correctly
+
+Expected and correct outcomes include:
+
+- Low institutional risk
+- Building or no pressure
+- No alert triggered
+
+IBRIP is designed to surface structural exceptions, not generate constant signals.  
+This aligns with institutional surveillance and risk-monitoring standards.
+
+---
+
+## Intended Deployment
 
 - Internal analytical environments
-- On-premise or private cloud
-- Compatible with compliance and risk frameworks
-- No external data dependency required
+- On-premise or private cloud infrastructure
+- Compatible with existing risk, compliance, and governance workflows
+- No mandatory external data dependencies
 
 ---
 
-## ⚠️ Disclaimer
+## Disclaimer
 
-This repository is experimental and intended for **institutional research and internal analysis only**.
+This repository is intended for institutional research and internal analytical use only.
 
-It does **not** provide financial advice, trading recommendations, or investment signals.
-
----
-
-## 📍 Status
-
-IBRIP Core v0.1  
-Architecture stabilized  
-Behavioral intelligence pipeline operational  
-Ready for controlled institutional evaluation
+It does not provide financial advice, trading recommendations, or execution signals.
 
 ---
 
-## 📌 Next Evolution (Not Implemented Here)
+## Project Status
+
+IBRIP Core — Bank-Grade Intelligence Engine
+
+- Core architecture stabilized
+- Full institutional analysis pipeline implemented
+- Explainability and audit layers operational
+- Ready for controlled institutional or academic evaluation
+
+---
+
+## Planned Evolution (Not Implemented Here)
 
 - Multi-chain expansion
-- Historical longitudinal analysis
-- Regulatory reporting views
-- Institution-specific policy customization
-- Advanced behavioral ML (optional, explainable)
+- Longitudinal historical stress backtesting
+- Regulatory reporting interfaces
+- Institution-specific policy calibration
+- Optional explainable machine learning augmentation
 
 ---
 
-**IBRIP does not aim to predict markets.  
-It aims to understand institutions.**
+IBRIP does not aim to predict markets.  
+It aims to understand institutional behavior.

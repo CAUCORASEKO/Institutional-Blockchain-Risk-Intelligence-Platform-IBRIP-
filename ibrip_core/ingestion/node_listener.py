@@ -1,3 +1,4 @@
+
 """
 IBRIP - Ethereum Node Listener (Phase 1)
 
@@ -11,15 +12,32 @@ Phase 1 scope:
 - Time → block resolution (for institutional reporting)
 """
 
-from web3 import Web3
+import time
 from typing import List, Dict
+from web3 import Web3
 
 
 class EthereumNodeListener:
-    def __init__(self, rpc_url: str):
-        self.w3 = Web3(Web3.HTTPProvider(rpc_url))
-        if not self.w3.is_connected():
-            raise ConnectionError("Unable to connect to Ethereum node")
+    def __init__(self, rpc_url: str, retries: int = 3, timeout: int = 10):
+        """
+        :param rpc_url: Ethereum RPC endpoint
+        :param retries: number of connection retries
+        :param timeout: request timeout in seconds
+        """
+
+        self.w3 = Web3(
+            Web3.HTTPProvider(
+                rpc_url,
+                request_kwargs={"timeout": timeout},
+            )
+        )
+
+        for attempt in range(retries):
+            if self.w3.is_connected():
+                return
+            time.sleep(1 + attempt)
+
+        raise ConnectionError("Unable to connect to Ethereum node")
 
     # ------------------------------
     # Block access
@@ -28,20 +46,25 @@ class EthereumNodeListener:
         return self.w3.eth.block_number
 
     def fetch_block_transactions(self, block_number: int) -> List[Dict]:
+        """
+        Fetch ETH transfer transactions for a specific block.
+        """
+
         block = self.w3.eth.get_block(block_number, full_transactions=True)
-        transactions = []
+        transactions: List[Dict] = []
 
         for tx in block.transactions:
-            # ETH transfer only (value > 0)
             if tx["value"] and tx["value"] > 0:
-                transactions.append({
-                    "tx_hash": tx["hash"].hex(),
-                    "from_address": tx["from"],
-                    "to_address": tx["to"],
-                    "value": tx["value"],
-                    "block_number": block_number,
-                    "timestamp": block.timestamp,
-                })
+                transactions.append(
+                    {
+                        "tx_hash": tx["hash"].hex(),
+                        "from_address": tx["from"],
+                        "to_address": tx["to"],
+                        "value": tx["value"],
+                        "block_number": block_number,
+                        "timestamp": block.timestamp,
+                    }
+                )
 
         return transactions
 
@@ -52,26 +75,36 @@ class EthereumNodeListener:
         """
         Find the closest Ethereum block to a given UNIX timestamp.
 
+        Uses binary search between genesis and latest block.
+
         :param target_timestamp: UNIX timestamp (seconds)
         :param tolerance: allowed difference in seconds (default ±5 minutes)
-        :return: block number
+        :return: closest block number
         """
 
         latest_block = self.w3.eth.block_number
-        earliest_block = 0
+        low, high = 0, latest_block
 
-        while earliest_block <= latest_block:
-            mid = (earliest_block + latest_block) // 2
+        closest_block = latest_block
+        smallest_diff = float("inf")
+
+        while low <= high:
+            mid = (low + high) // 2
             block = self.w3.eth.get_block(mid)
             block_ts = block["timestamp"]
 
-            if abs(block_ts - target_timestamp) <= tolerance:
+            diff = abs(block_ts - target_timestamp)
+            if diff < smallest_diff:
+                smallest_diff = diff
+                closest_block = block["number"]
+
+            if diff <= tolerance:
                 return block["number"]
 
             if block_ts < target_timestamp:
-                earliest_block = mid + 1
+                low = mid + 1
             else:
-                latest_block = mid - 1
+                high = mid - 1
 
-        # Fallback: return closest known block
-        return latest_block
+        # Fallback: closest known block
+        return closest_block
